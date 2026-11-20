@@ -6,3 +6,6 @@ __pycache__/
 *.db
 .venv/
 secrets/
+
+# Large raw exchange trades: never commit
+data/

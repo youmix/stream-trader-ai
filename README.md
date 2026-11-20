@@ -1,10 +1,23 @@
-# Stream Trader AI — Phase 0 starter
+# Stream Trader AI — BTC-only weekend data capture + Flink Phase 0 scaffold
 
-Independent research prototype for an event-driven XAUUSD demo trading system using **Confluent Cloud Apache Flink SQL** and, later, **Confluent Streaming Agents**.
+Independent event-driven trading research project. **Current active focus: BTCUSDT spot public data collection from Binance and Bybit.** Legacy XAUUSD Flink templates are experimental and not connected; BTC-specific Flink SQL is not yet implemented.
 
 **Status: scaffold / local tests only. NOT connected to Kafka, Confluent Cloud, MT5 or MetaAPI. NO actual orders.**
 
-## What's included
+## BTC collector (current focus)
+
+Public trade collection for the weekend is implemented, but **not started by this repository**. A machine must run it continuously:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-btc.txt
+python -m services.btc_collector --output data/btc --duration-hours 72
+```
+
+See [BTC collector guide](docs/btc-weekend-collector.md). No authentication or orders. Data is written locally into `data/btc/` (gitignored). Live venue connectivity has NOT yet been verified. This collector does not send data to Kafka yet.
+
+## What's included (legacy Phase 0 prototype)
 - `flink/01_tables.sql`: streaming source/sink declarations (requires provisioned matching Kafka topics/schema)
 - `flink/02_candidates.sql`: 30-second aggregation and simple range-expansion candidate detector
 - `flink/03_agent_TEMPLATE.sql`: reference template for Confluent Streaming Agent (contains model placeholder; requires tenant verification)

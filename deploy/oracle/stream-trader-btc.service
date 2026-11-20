@@ -1,0 +1,25 @@
+[Unit]
+Description=Stream Trader AI BTC spot public WebSocket collector
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/home/ubuntu/stream-trader-ai
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/ubuntu/stream-trader-ai/.venv/bin/python -m services.btc_collector --output /home/ubuntu/stream-trader-ai/data/btc --duration-hours 0
+Restart=always
+RestartSec=15
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/stream-trader-ai/data/btc
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
